@@ -20,7 +20,9 @@ Use this workflow for tasks moving from an idea to production. Resume at the cur
 
    **Decision 2.** Ask the user to approve the breakdown, then publish the tickets and start implementation.
 
-3. **Delivery.** The agent owns implementation (`implement`), review (`code-review` against `main`), the PR, CI, and verification. Read the approved tickets, discussion, and linked spec. Work in dependency order, address review findings and CI failures, and verify the acceptance criteria through the affected entry points. Use `verify-<app>` for app checks and `deliver` for handoff where available. Run the relevant project checks and report any verification gaps.
+3. **Delivery.** The agent owns implementation (`implement`), review, the PR, CI, and verification. Read the approved tickets, discussion, and linked spec. Work in dependency order, address review findings and CI failures, and verify the acceptance criteria through the affected entry points. Use `verify-<app>` for app checks and `deliver` for handoff where available. Run the relevant project checks and report any verification gaps.
+
+   Reuse the task review from `implement` if it covered the full PR diff against `main`. Otherwise, run `code-review` against `main` before presenting the PR.
 
    **Decision 3.** Present the PR and verification results, then ask for approval to merge into `main`.
 
