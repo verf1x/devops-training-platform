@@ -1,10 +1,12 @@
 ---
 name: implement-spec
-description: "Implement the result of /to-spec and /to-tickets in code."
+description: "Implement a whole spec through approved tickets or an approved direct implementation."
 disable-model-invocation: true
 ---
 
-You have been provided a spec. This spec should have tickets associated with it, describing how to implement the spec.
+Read the spec and its approval. If the user approved direct implementation of a small spec, run `implement` with the spec issue as the work item, then follow the repository's PR and verification workflow. The spec supplies the acceptance criteria for this path.
+
+For a spec with a breakdown, read its approved tickets and follow the integration steps below.
 
 The issue tracker should have been provided to you. If not, tell the user to run `/setup-matt-pocock-skills`.
 
