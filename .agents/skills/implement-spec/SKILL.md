@@ -4,7 +4,7 @@ description: "Implement a whole spec through approved tickets or an approved dir
 disable-model-invocation: true
 ---
 
-Read the spec and its approval. If the user approved direct implementation of a small spec, run `implement` with the spec issue as the work item, then follow the repository's PR and verification workflow. The spec supplies the acceptance criteria for this path.
+Read the spec and its approval. If the user approved direct implementation of a small spec, follow the [implementation instructions](../implement/SKILL.md) with the spec issue as the work item, then follow the repository's PR and verification workflow. The spec supplies the acceptance criteria for this path.
 
 For a spec with a breakdown, read its approved tickets and follow the integration steps below.
 

@@ -12,13 +12,17 @@ Use the [DevOps Training Platform project](https://github.com/users/verf1x/proje
 | `to-spec` | The design discussion has resolved the questions needed to write the spec. Use `to-spec`. Keep this status while the published spec awaits approval. |
 | `to-tickets` | The spec is approved and needs a breakdown. Use `to-tickets`. Keep this status through breakdown approval and publication. |
 | `to-implement-spec` | Either the user approved direct implementation of a small spec or the approved tickets are published and the parent spec is ready to coordinate their delivery. Use `implement-spec`. |
-| `to-implement` | An approved implementation ticket is published and has no open blockers. Use `implement`. |
-| `to-pr` | Implementation and its task review are complete. Open or update the PR and link the issue. |
-| `to-verify` | The PR exists. Cover its full diff against `main` with review, address findings, check applicable CI, and verify the acceptance criteria. Use `code-review` if task review did not cover the full diff. |
-| `to-merge` | Review and verification are complete and the PR is ready for the user's merge decision. Merge once explicitly approved. |
+| `to-implement` | An approved implementation ticket is published and its dependencies are satisfied. Use `implement`. |
+| `to-pr` | Implementation and its task review are complete. Open the PR or finish preparing its existing draft and link the issue. |
+| `to-verify` | The PR contains the complete implementation and is ready to verify. Follow the Delivery checks in AGENTS.md. |
+| `to-merge` | Review and verification are complete and the PR is ready for the user's merge decision. |
 | `Done` | The work is merged or a planning issue is closed after its outcome is recorded and linked to any follow-up. |
 
-For a small spec, use `to-spec` → `to-implement-spec` once the user approves the spec and direct implementation. For a split spec, use `to-spec` → `to-tickets`, then advance the parent to `to-implement-spec` and queue each unblocked child in `to-implement`. Deferred work and children with open blockers can stay in `Backlog`. When the blockers close, queue a child only if its approved plan calls for it to proceed. When a published spec is a new issue, link it from the planning issue and continue the spec workflow on the new card.
+For a small spec, use `to-spec` → `to-implement-spec` once the user approves the spec and direct implementation. For a split spec, use `to-spec` → `to-tickets`, then advance the parent card to `to-implement-spec` and queue each ready child in `to-implement` after the approved tickets are published. Record that parent transition in Projects. Leave deferred or blocked children in `Backlog` until their approved plan calls for them to proceed.
+
+For a shared integration branch, an approved dependency is satisfied once its verified change is integrated into the branch. For independent PRs, use the tracker blocker state. Keep the parent in `to-implement-spec` while building under an early draft PR. Move a child to `to-pr` once its change and task review are complete. Advance children fulfilled by the shared PR with that PR through verification and merge.
+
+When `to-spec` publishes a separate issue, link the cards. Continue spec work on the published issue. A planning-only source can move to `Done` once it is closed with its outcome and a link to the spec. A source with remaining planning work stays at its next planning step.
 
 ## Updating the board
 
