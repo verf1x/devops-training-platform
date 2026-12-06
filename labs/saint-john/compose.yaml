@@ -1,0 +1,21 @@
+name: saint-john
+
+services:
+  lab:
+    image: devops-training/saint-john:local
+    build: .
+    pull_policy: never
+    init: true
+    network_mode: none
+    security_opt:
+      - no-new-privileges:true
+    volumes:
+      - journal:/lab-data
+    healthcheck:
+      test: ["CMD", "test", "-f", "/run/saint-john-ready"]
+      interval: 1s
+      timeout: 2s
+      retries: 10
+
+volumes:
+  journal:
