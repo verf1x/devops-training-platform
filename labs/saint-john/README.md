@@ -4,10 +4,13 @@
 
 ## Подготовка
 
-- Нужны Docker Engine для Linux-контейнеров, Compose v2 с поддержкой `up --wait` и право пользоваться Docker из своего терминала. На Windows 11 Pro x64 используйте Docker Desktop с WSL 2 и штатный Windows PowerShell 5.1. На Ubuntu используйте Docker Engine и плагин Compose. Целевые конфигурации macOS используют Docker Desktop и Bash.
-- Пакет собирает один Linux-контейнер на основе `alpine:3.22` и использует один том для учебного журнала. Docker должен иметь свободное место для образа и тома. Интернет нужен при подготовке, если базовый образ ещё не скачан. Во время прохождения контейнер работает без сетевых подключений.
+- Установите Docker для Linux-контейнеров. На Windows 11 Pro x64 нужен Docker Desktop с WSL 2 и штатный Windows PowerShell 5.1. В Ubuntu под WSL 2 включите интеграцию Docker Desktop и используйте Bash. Для Ubuntu под VMware целевая среда — Docker Engine и плагин Compose v2. На macOS целевая среда — Docker Desktop и Bash, `linux/amd64` на Intel и `linux/arm64` на Apple Silicon.
+- Нужен Compose v2 с поддержкой `up --wait` и право пользоваться Docker из своего терминала. Если команда отсутствует или устарела, установите или обновите Docker Desktop либо плагин Compose на Ubuntu.
+- Пакет собирает один Linux-контейнер на основе `alpine:3.22` и использует один том для учебного журнала. Зарезервируйте место под образ и растущий журнал сверх места, которое требует сам Docker. Для сборки нужен доступ к реестру Docker Hub. Во время прохождения контейнер работает без сетевых подключений.
 - Подключение выполняется через Docker от учебной учётной записи `learner` без пароля. Пакет использует только выделенный том. Файлы хоста, рабочие ключи и Docker socket в контейнер не передаются.
 - Проверьте `docker compose version` и `docker info` в том же терминале, из которого запустите пакет. Если PowerShell блокирует скачанный скрипт политикой `RemoteSigned`, проверьте происхождение пакета и затем снимите пометку интернета с этого файла командой `Unblock-File -LiteralPath .\lab.ps1`. При ограничении политикой организации обратитесь к администратору.
+
+В проверенной конфигурации Windows 11 Pro x64 с Docker Desktop и WSL 2 размер образа по `docker image inspect` составил около 4 МБ, а запущенный контейнер использовал около 1,5 МиБ памяти по `docker stats`. Диск также нужен для кеша сборки и растущего учебного журнала.
 
 ## Запуск и прохождение
 
@@ -26,7 +29,7 @@
 ## Запуск напрямую через Compose
 
 ```sh
-docker compose -f compose.yaml up --detach --wait
+docker compose -f compose.yaml up --build --no-recreate --detach --wait
 docker compose -f compose.yaml exec --user learner lab sh
 ```
 

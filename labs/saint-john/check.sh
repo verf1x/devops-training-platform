@@ -3,6 +3,7 @@ set -eu
 
 journal=/lab-data/logs/events.log
 reference=/lab-data/original/events.log
+initial_entries=/lab-data/original/initial-entries
 failed=0
 
 unavailable() {
@@ -10,14 +11,17 @@ unavailable() {
     exit 2
 }
 
-[ -r "$reference" ] || unavailable 'The original journal reference is missing or unreadable.'
+[ -r "$reference" ] && [ -r "$initial_entries" ] ||
+    unavailable 'The original journal reference is missing or unreadable.'
 
 if [ -f "$journal" ] && [ "$journal" -ef "$reference" ]; then
-    header=$(head -n 1 "$journal") || unavailable 'Could not read the journal.'
-    if [ "$header" = 'Saint John training journal' ]; then
+    initial_lines=$(wc -l < "$initial_entries") || unavailable 'Could not read the initial entries.'
+    expected=$(cat "$initial_entries") || unavailable 'Could not read the initial entries.'
+    actual=$(head -n "$initial_lines" "$journal") || unavailable 'Could not read the journal.'
+    if [ "$actual" = "$expected" ]; then
         printf '%s\n' '[PASS] The original journal is intact.'
     else
-        printf '%s\n' '[FAIL] The initial journal entry is missing.'
+        printf '%s\n' '[FAIL] Initial journal entries are missing or changed.'
         failed=1
     fi
 

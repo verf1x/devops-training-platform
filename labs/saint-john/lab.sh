@@ -7,7 +7,12 @@ if [[ $# != 1 || ! ${1:-} =~ ^(start|reset|stop)$ ]]; then
 fi
 
 if ! command -v docker >/dev/null || ! docker compose version >/dev/null 2>&1; then
-    printf '%s\n' 'Docker Compose is unavailable. Follow the Docker setup in README.md.' >&2
+    printf '%s\n' 'Docker Compose is unavailable. Install Compose v2 using the setup in README.md.' >&2
+    exit 1
+fi
+
+if ! compose_help=$(docker compose up --help 2>/dev/null) || [[ $compose_help != *'--wait '* ]]; then
+    printf '%s\n' 'Compose does not support up --wait. Update Docker Compose v2.' >&2
     exit 1
 fi
 
@@ -22,6 +27,6 @@ if [[ $1 == reset || $1 == stop ]]; then
 fi
 
 if [[ $1 != stop ]]; then
-    docker compose -f compose.yaml up --detach --wait
+    docker compose -f compose.yaml up --build --no-recreate --detach --wait
     printf '%s\n' 'From the package directory, connect with:' '  docker compose -f compose.yaml exec --user learner lab sh'
 fi

@@ -20,7 +20,6 @@ expect_check() {
     fi
 }
 
-docker compose build
 start_output=$(bash ./lab.sh start)
 [[ $start_output == *'exec --user learner lab sh'* ]]
 
@@ -34,7 +33,12 @@ in_lab pkill -TERM -fx "$writer"
 expect_check 0 '[PASS] The test process has stopped.'
 bash ./lab.sh start
 expect_check 0 '[PASS] The journal size is stable.'
+docker compose stop
+bash ./lab.sh start
+expect_check 0 '[PASS] The journal size is stable.'
 
+in_lab sh -c 'head -n 1 /lab-data/logs/events.log > /tmp/header && cat /tmp/header > /lab-data/logs/events.log'
+expect_check 1 '[FAIL] Initial journal entries are missing or changed.'
 in_lab rm /lab-data/logs/events.log
 expect_check 1 '[FAIL] The original journal is missing or was replaced.'
 docker compose exec -T lab mv /lab-data/original/events.log /lab-data/original/unavailable
@@ -43,8 +47,9 @@ expect_check 2 '[ERROR] Self-check unavailable.'
 bash ./lab.sh reset
 expect_check 1 '[FAIL] The journal size changed.'
 bash ./lab.sh stop
-[[ -z $(docker compose ps -aq) ]]
-[[ -z $(docker volume ls -q --filter "label=com.docker.compose.project=$COMPOSE_PROJECT_NAME") ]]
+remaining_containers=$(docker compose ps -aq)
+remaining_volumes=$(docker volume ls -q --filter "label=com.docker.compose.project=$COMPOSE_PROJECT_NAME")
+[[ -z $remaining_containers && -z $remaining_volumes ]]
 
 bash ./lab.sh start
 expect_check 1 '[FAIL] The test process is still running.'

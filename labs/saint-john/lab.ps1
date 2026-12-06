@@ -8,19 +8,25 @@ param(
 $ErrorActionPreference = 'Continue'
 
 if (-not (Get-Command docker -CommandType Application -ErrorAction SilentlyContinue)) {
-    Write-Error 'Docker Compose is unavailable. Follow the Docker setup in README.md.' -ErrorAction Continue
+    Write-Error 'Docker Compose is unavailable. Install Compose v2 using the setup in README.md.'
     exit 1
 }
 
 docker compose version 2>$null | Out-Null
 if ($LASTEXITCODE -ne 0) {
-    Write-Error 'Docker Compose is unavailable. Follow the Docker setup in README.md.' -ErrorAction Continue
+    Write-Error 'Docker Compose is unavailable. Install Compose v2 using the setup in README.md.'
+    exit 1
+}
+
+$composeHelp = docker compose up --help 2>$null
+if ($LASTEXITCODE -ne 0 -or -not ($composeHelp -match '^\s+--wait\s')) {
+    Write-Error 'Compose does not support up --wait. Update Docker Compose v2.'
     exit 1
 }
 
 $engine = docker info --format '{{.OSType}}' 2>$null
 if ($LASTEXITCODE -ne 0 -or $engine -ne 'linux') {
-    Write-Error 'Docker Engine for Linux containers is unavailable. Start it and check access from this terminal.' -ErrorAction Continue
+    Write-Error 'Docker Engine for Linux containers is unavailable. Start it and check access from this terminal.'
     exit 1
 }
 
@@ -31,7 +37,7 @@ if ($Action -in 'reset', 'stop') {
 }
 
 if ($Action -ne 'stop') {
-    docker compose -f $composeFile up --detach --wait
+    docker compose -f $composeFile up --build --no-recreate --detach --wait
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
     Write-Output 'From the package directory, connect with:'
     Write-Output '  docker compose -f compose.yaml exec --user learner lab sh'
